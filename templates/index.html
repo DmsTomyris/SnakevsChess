@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Snake vs Chess</title>
+  
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div id="surrenderOverlay" class="hidden">
+    <div class="surrenderBox">
+      <h2>I surrender.</h2>
+      <p>I saw no way out.</p>
+      <button id="overlayRestartBtn">Restart</button>
+    </div>
+  </div>
+
+  <h1 id="title">Snake vs. Chess</h1>
+
+
+  <div id="turnIndicator">
+    Turn: <span id="turnPlayer">–</span>
+  </div>
+
+  <button id="restartBtn">Restart</button>
+
+  <!-- =========================
+       START MENU OVERLAY
+       ========================= -->
+       <div id="startMenu">
+        <div id="startMenuBox">
+          <h1 class="menuGameTitle">Snake vs. Chess</h1>
+          <h2 class="menuTitle">Choose Mode</h2>
+      
+          <button class="menuBtn" data-mode="vs_snake_ai">Defeat a bad  Snake AI</button>
+          <button class="menuBtn" data-mode="vs_chess_ai">Defeat a very very bad Chess AI</button>
+          <button class="menuBtn" data-mode="local">Local Game - Play against your friend</button>
+        </div>
+      </div>
+
+  <!-- =========================
+       GAME BOARD
+       ========================= -->
+  <div id="gameWrapper">
+    <div id="boardFrame">
+      <div id="board"></div>
+    </div>
+  </div>
+
+  <div id="feedbackNote">
+    I know its not perfect, if you want to give feedback or report bugs contact me at:
+    <a href="mailto:teo.helmer@web.de">teo.helmer@web.de</a>
+  </div>
+  <div id="acknowledgmentsNote">
+    Acknowledgments: ViperKingYT – thanks for the inspiration
+  </div>
+  
+ 
+  
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  
+</body>
+</html>

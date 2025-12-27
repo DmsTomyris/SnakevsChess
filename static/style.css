@@ -1,0 +1,490 @@
+/* ==================================================
+   GLOBAL RESET & BODY
+   ================================================== */
+
+   * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    min-height: 100vh;
+  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  
+    background: #111;
+    color: #e6e6e6;
+  }
+  
+  
+  /* ==================================================
+     TITLE
+     ================================================== */
+  
+  #title {
+    margin: 16px 0 8px;
+  
+    font-family: "UnifrakturCook", serif;
+    font-size: 48px;
+    letter-spacing: 2px;
+  
+    color: #e6e6e6;
+    text-shadow: 2px 2px 4px #000;
+  }
+  
+  
+  /* ==================================================
+     RESTART BUTTON
+     ================================================== */
+  
+  #restartBtn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+  
+    padding: 14px 24px;
+    font-size: 18px;
+    font-weight: bold;
+  
+    background: #222;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+  
+    cursor: pointer;
+    z-index: 1000;
+  }
+  
+  #restartBtn:hover {
+    background: #444;
+  }
+  
+  
+  /* ==================================================
+     GAME WRAPPER
+     ================================================== */
+  
+  #gameWrapper {
+    flex: 1;
+    width: 100%;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  
+  /* ==================================================
+     BOARD FRAME (DECORATION – UNTER ALLEM)
+     ================================================== */
+  
+  #boardFrame {
+    position: relative;
+    z-index: 0;
+  
+    height: 80vh;
+    aspect-ratio: 1 / 1;
+    max-width: 80vh;
+  
+    padding: 18px;
+    box-sizing: border-box;
+  
+    background: linear-gradient(
+      135deg,
+      #5a4632,
+      #3e2f20
+    );
+  
+    border: 6px solid #2a1c12;
+  
+    box-shadow:
+      inset 0 0 0 3px #7a5a3a,
+      inset 0 0 0 6px #2a1c12,
+      0 10px 30px rgba(0,0,0,0.7);
+  
+    border-radius: 12px;
+  
+    overflow: visible;
+  }
+  
+  /* Ornament */
+  #boardFrame::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  
+    border-radius: 14px;
+    border: 2px solid rgba(255,255,255,0.15);
+  
+    pointer-events: none;
+    z-index: -1;
+  }
+  
+  
+  /* ==================================================
+     BOARD (SPIELFLÄCHE)
+     ================================================== */
+  
+  #board {
+    width: 100%;
+    height: 100%;
+  
+    position: relative;
+    z-index: 1;
+  
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+  }
+  
+  
+  /* ==================================================
+     CELLS (DEBUG AKTIV)
+     ================================================== */
+  
+  .cell {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  
+    z-index: 2;
+  
+
+  }
+  
+  
+  /* ==================================================
+     CHESS PIECES (SPRITES)
+     ================================================== */
+  
+  .piece {
+    position: absolute;
+    inset: 0;
+  
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+  
+    pointer-events: none;
+    z-index: 3;
+  }
+  
+  /* Chess Sprites */
+  .piece.K { background-image: url("/static/chess/K.png"); }
+  .piece.D { background-image: url("/static/chess/D.png"); }
+  .piece.T { background-image: url("/static/chess/T.png"); }
+  .piece.L { background-image: url("/static/chess/L.png"); }
+  .piece.S { background-image: url("/static/chess/S.png"); }
+  .piece.B { background-image: url("/static/chess/B.png"); }
+  .piece.X { background-image: url("/static/chess/X.png"); }
+  
+  
+  /* ==================================================
+     SNAKE SEGMENTS
+     ================================================== */
+  
+  .snake-segment {
+    position: absolute;
+    inset: 0;
+  
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+  
+    pointer-events: none;
+    z-index: 4;
+  
+    transition:
+      transform 0.15s linear,
+      opacity 0.15s linear;
+  }
+  
+  /* HEAD */
+  .HEAD_UP    { background-image: url("/static/snake/head_up.png"); }
+  .HEAD_DOWN  { background-image: url("/static/snake/head_down.png"); }
+  .HEAD_LEFT  { background-image: url("/static/snake/head_left.png"); }
+  .HEAD_RIGHT { background-image: url("/static/snake/head_right.png"); }
+  
+  /* BODY STRAIGHT */
+  .BODY_STRAIGHT_VERTICAL   { background-image: url("/static/snake/body_vert.png"); }
+  .BODY_STRAIGHT_HORIZONTAL { background-image: url("/static/snake/body_horiz.png"); }
+  
+  /* BODY CURVES */
+  .BODY_CURVE_UP_LEFT    { background-image: url("/static/snake/curve_ul.png"); }
+  .BODY_CURVE_UP_RIGHT   { background-image: url("/static/snake/curve_ur.png"); }
+  .BODY_CURVE_DOWN_LEFT  { background-image: url("/static/snake/curve_dl.png"); }
+  .BODY_CURVE_DOWN_RIGHT { background-image: url("/static/snake/curve_dr.png"); }
+  .BODY_CURVE_LEFT_UP    { background-image: url("/static/snake/curve_ul.png"); }
+  .BODY_CURVE_RIGHT_UP   { background-image: url("/static/snake/curve_ur.png"); }
+  .BODY_CURVE_LEFT_DOWN  { background-image: url("/static/snake/curve_dl.png"); }
+  .BODY_CURVE_RIGHT_DOWN { background-image: url("/static/snake/curve_dr.png"); }
+  
+  /* TAIL */
+  .TAIL_UP    { background-image: url("/static/snake/tail_up.png"); }
+  .TAIL_DOWN  { background-image: url("/static/snake/tail_down.png"); }
+  .TAIL_LEFT  { background-image: url("/static/snake/tail_left.png"); }
+  .TAIL_RIGHT { background-image: url("/static/snake/tail_right.png"); }
+  
+
+  #gameOverOverlay {
+    position: fixed;
+    inset: 0;
+  
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    z-index: 2000;
+  }
+  
+  #gameOverBox {
+    background: linear-gradient(
+      135deg,
+      #2b1d13,
+      #1a120c
+    );
+  
+    border: 6px solid #2a1c12;
+    border-radius: 14px;
+  
+    padding: 40px 60px;
+    text-align: center;
+  
+    box-shadow:
+      inset 0 0 0 3px #7a5a3a,
+      0 20px 40px rgba(0,0,0,0.8);
+  }
+  
+  #gameOverTitle {
+    font-family: "UnifrakturCook", serif;
+    font-size: 56px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  
+    color: #e6e6e6;
+    text-shadow: 2px 2px 4px #000;
+  }
+  
+  #gameOverWinner {
+    font-family: "UnifrakturCook", serif;
+    font-size: 28px;
+    margin-bottom: 28px;
+  
+    color: #d4c2a3;
+  }
+  
+  #replayBtn {
+    padding: 14px 30px;
+    font-size: 20px;
+    font-weight: bold;
+  
+    background: #222;
+    color: #fff;
+  
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  #replayBtn:hover {
+    background: #444;
+  }
+
+
+  /* ==================================================
+   START MENU
+   ================================================== */
+
+#startMenu {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 3000;
+}
+
+#startMenuBox {
+  background: linear-gradient(135deg, #2b1d13, #1a120c);
+
+  border: 6px solid #2a1c12;
+  border-radius: 16px;
+
+  padding: 50px 70px;
+  text-align: center;
+
+  box-shadow:
+    inset 0 0 0 3px #7a5a3a,
+    0 30px 60px rgba(0,0,0,0.9);
+}
+
+.menuGameTitle {
+  font-family: "UnifrakturCook", serif;
+  font-size: 44px;
+  margin-bottom: 10px;
+
+  color: #e6e6e6;
+  letter-spacing: 2px;
+
+  text-shadow:
+    3px 3px 6px #000,
+    0 0 12px rgba(255, 255, 255, 0.15);
+}
+
+
+
+
+
+.menuTitle {
+  font-family: "UnifrakturCook", serif;
+  font-size: 42px;
+  margin-bottom: 30px;
+  color: #e6e6e6;
+}
+
+.menuBtn {
+  display: block;
+  width: 260px;
+
+  margin: 12px auto;
+  padding: 16px 24px;
+
+  font-size: 20px;
+  font-weight: bold;
+
+  background: #222;
+  color: #fff;
+
+  border: none;
+  border-radius: 10px;
+
+  cursor: pointer;
+}
+
+.menuBtn:hover {
+  background: #444;
+}
+
+
+/* ==================================================
+   TURN INDICATOR
+   ================================================== */
+
+   #turnIndicator {
+    margin-bottom: 12px;
+  
+    font-family: "UnifrakturCook", serif;
+    font-size: 26px;
+    letter-spacing: 1px;
+  
+    color: #d4c2a3;
+    text-shadow: 2px 2px 4px #000;
+  }
+  
+  #turnPlayer {
+    font-weight: bold;
+  }
+  
+  .turn-chess {
+    color: #e6e6e6;
+  }
+  
+  .turn-snake {
+    color: #7aff7a;
+  }
+  
+
+  #surrenderOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+  
+  #surrenderOverlay.hidden {
+    display: none;
+  }
+  
+  .surrenderBox {
+    background: #111;
+    border: 2px solid #aaa;
+    padding: 30px 40px;
+    text-align: center;
+    color: #f2f2f2;
+    font-family: 'UnifrakturCook', serif;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+  }
+  
+  .surrenderBox h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+  }
+  
+  .surrenderBox p {
+    font-size: 18px;
+    margin-bottom: 20px;
+    font-family: serif;
+  }
+  
+  .surrenderBox button {
+    font-size: 18px;
+    padding: 8px 20px;
+    cursor: pointer;
+  }
+  
+
+  #feedbackNote,
+  #acknowledgmentsNote {
+    position: fixed;
+    bottom: 10px;
+  
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.8);
+  
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 1);
+    border-radius: 6px;
+  
+    padding: 8px 10px;
+    max-width: 420px;
+    line-height: 1.3;
+  
+    z-index: 2000; /* über Startmenu */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+  
+  #feedbackNote {
+    left: 10px;
+  }
+  
+  #acknowledgmentsNote {
+    right: 10px;
+    text-align: right;
+  }
+  
+  #feedbackNote a {
+    color: rgba(0, 0, 0, 0.9);
+    text-decoration: underline;
+  }
+  
+  #feedbackNote a:hover {
+    color: #000;
+  }
+  
